@@ -109,7 +109,7 @@ function M.setup(opts)
 		local ok, provider = pcall(require, 'providers.' .. picker .. '.provider')
 
 		if not ok or provider == nil then
-			vim.notify('No provider for picker: ' .. picker, vim.log.levels.WARN)
+			vim.notify('No provider for picker (' .. picker .. '): ' .. provider, vim.log.levels.ERROR)
 
 			goto continue
 		end

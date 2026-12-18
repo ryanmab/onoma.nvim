@@ -3,21 +3,25 @@ local M = {}
 ---@class onoma.TelescopeProvider: onoma.Provider
 ---@field register_extension fun(): table
 
-local finders = require('telescope.finders')
-local pickers = require('telescope.pickers')
-
 ---@type onoma.Resolver
 local resolver
 ---@type onoma.Config
 local opts
 
 function M.setup(r, _, o)
+	if not pcall(require, 'telescope') then
+		error('Cannot register pickers as telescope is not enabled')
+	end
+
 	resolver = r
 	opts = vim.tbl_deep_extend('force', require('config'), o == nil and {} or o)
 end
 
 ---@return table
 function M.register_extension()
+	local finders = require('telescope.finders')
+	local pickers = require('telescope.pickers')
+
 	return require('telescope').register_extension({
 		exports = {
 			get_symbols = function()
@@ -52,10 +56,12 @@ end
 function M.health()
 	vim.health.start('Telescope')
 
-	if not not pcall(require, 'telescope') then
+	local ok, telescope = pcall(require, 'telescope')
+
+	if ok then
 		vim.health.ok('Telescope is available.')
 
-		if require('telescope').extensions.onoma.get_symbols then
+		if telescope.extensions.onoma.get_symbols then
 			vim.health.ok("`require('telescope').extensions.onoma.get_symbols` source is registered.")
 		else
 			vim.health.warn("`require('telescope').extensions.onoma.get_symbols` source is not registered.")
