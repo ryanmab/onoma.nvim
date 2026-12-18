@@ -1,6 +1,6 @@
 [package]
 name = "onoma-bridge"
-version = "0.0.31"
+version = "0.0.35"
 edition = "2024"
 rust-version = "1.89.0"
 
